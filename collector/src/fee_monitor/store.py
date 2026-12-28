@@ -70,6 +70,7 @@ class Store:
               WHERE variants IS NOT NULL AND variants NOT IN ('','[]')
                 AND status NOT IN ('成功','人工核验')""")
             c.execute("INSERT OR IGNORE INTO exchange_fee_constant VALUES ('AU','SHFE','10.00','2026-09-04')")
+            c.execute("INSERT OR IGNORE INTO exchange_fee_constant VALUES ('AU','SHFE','20.00','2026-12-28')")
             defaults={'organization':'','contact_email':'','failure_threshold':0.3,'notifications_enabled':False,'quotes_url':'','quotes_name':'','quotes_provider':'custom','scheduler_enabled':True,'last_scheduled_week':'','last_monthly_review':''}
             for k,v in defaults.items(): c.execute('INSERT OR IGNORE INTO settings VALUES (?,?)',(k,json.dumps(v)))
 
